@@ -23,6 +23,12 @@ It's possible that your system already has Ruby on it, but it may not be the ver
 
 See: [chruby install and setup](chruby)
 
+Now install the Bundler gem for your current Ruby version. This step needs to be repeated with every new Ruby you install.
+
+```bash
+$ gem install bundler
+```
+
 ## PostgreSQL
 
 See: [PostgreSQL development setup](postgresql)
