@@ -1,12 +1,12 @@
 # PostgreSQL development setup
 
+**RELATED**:
+- [Original instructions for passwordless-login](https://gist.github.com/p1nox/4953113)
+- [Create a database super user](https://www.digitalocean.com/community/tutorials/how-to-use-postgresql-with-your-ruby-on-rails-application-on-ubuntu-14-04#create-database-user)
+
 The following instructions will setup PostgreSQL so you can access test and development databases without a password.
 
 ## Install
-
-[Original instructions](https://gist.github.com/p1nox/4953113)
-
-**TODO** - double check that these instructions work
 
 Install PostgreSQL packages:
 
@@ -46,4 +46,18 @@ Now restart the PostgreSQL server:
 
 ```bash
 $ sudo /etc/init.d/postgresql restart
+```
+
+## Add user
+
+If you try working with your Rails project databases after a fresh pg install, you'll get an error:
+
+```
+FATAL: role "PG_USER" does not exist
+```
+
+Create a new super user in pg, substituting `PG_USER` with your username.
+
+```bash
+$ sudo -u postgres createuser -s PG_USER
 ```
