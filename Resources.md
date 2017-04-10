@@ -1,0 +1,3 @@
+- [Reddit API: JSON](https://github.com/reddit/reddit/wiki/JSON)
+- [omniauth-reddit](https://github.com/jackdempsey/omniauth-reddit) - provides an omniauth strategy for logging in via reddit
+- [redd](https://github.com/avinashbot/redd) - gem used to work with the Reddit API, in order to retrieve saved things
