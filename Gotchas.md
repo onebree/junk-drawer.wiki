@@ -25,3 +25,24 @@ gem 'omniauth-oauth2', '~> 1.3.1'
 ```
 
 https://github.com/intridea/omniauth-oauth2/issues/81
+
+## ActiveJob: Unsupported argument type
+
+2017-04-10
+
+Desired behavior: Pass a `Redd::Models::Session` object as an argument for a job, and use the session information to request data from Reddit.
+
+Actual behavior: Status code 500, with the error:
+
+```
+ActiveJob::SerializationError in SavedThingsController#collect
+Unsupported argument type: Redd::Models::Session
+```
+
+I googled the error message, which brought me to its page in the Rails API docs:
+
+http://api.rubyonrails.org/classes/ActiveJob/SerializationError.html
+
+Jobs can accept several types of arguments, including strings, numbers, and booleans. It also accepts any object that can be represented as a Global ID, such as ActiveRecord models. The object I was trying to pass could not be represented as a Global ID.
+
+As a workaround, I passed the session's `access_token` (a string) to the job, and used that to create a new session using Redd's API.
