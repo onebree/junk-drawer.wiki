@@ -2,18 +2,20 @@
 
 ## `User`
 
+**FIXME** - scrapped omnniauth (`provider`, `access_token`)
+
 A `User` is the first kind of record created when visiting the app. This model represents the end-user, who logs into the app via Reddit.
 
 Aside from timestamps (`created_at` and `updated_at`), the value of each attribute for a `User` record comes from using the omniauth-reddit gem. This gem provides a Reddit strategy for third-party logins, and is an extension of the omniauth gem.
 
-- `provider` - a string of the provider, or how the end-user logged into the app. The value will only ever be `"reddit"` in production, or `"developer"` in development.
-- `name` - the username returned from the method of authentication used. In production, this will be the user's Reddit username. In development, this will be whatever name the user entered for auth.
 - `uid` - a string of the user ID after authentication. In production, this will come from Reddit. In development, this will be the same value as `name`.
+- `name` - the username returned from the method of authentication used. In production, this will be the user's Reddit username. In development, this will be whatever name the user entered for auth.
+- `provider` - a string of the provider, or how the end-user logged into the app. The value will only ever be `"reddit"` in production, or `"developer"` in development.
 - `access_token` - text returned after successful authentication. In production, this code is granted by Reddit. In development, this code is not yet used, so it will be set to `"developer"`.
 
 ## `SavedThing`
 
-**FIXME**
+**FIXME** - considering whether to keep `payload`, or move to MTI
 
 According to Reddit's API, `Thing` is the top-level class for most objects on the site. For my app, `SavedThing` represents any link or comment that a user has saved to their reddit profile.
 
