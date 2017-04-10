@@ -4,6 +4,7 @@
 - [Ruby](ruby)
 - [PostgreSQL](#postgresql)
 - [JavaScript runtime](#javascript-runtime)
+- [Environment variables](#environment-variables)
 
 ## Git
 
@@ -42,3 +43,7 @@ To install Node.js for Ubuntu:
 ```bash
 $ sudo apt-get install nodejs
 ```
+
+## Environment variables
+
+See: [Setting up env variables](env-variables)
