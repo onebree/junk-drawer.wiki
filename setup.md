@@ -1,7 +1,7 @@
 # Setting up a development environment
 
 - [Git](#git)
-- [Ruby](ruby)
+- [Ruby](#ruby)
 - [PostgreSQL](#postgresql)
 - [JavaScript runtime](#javascript-runtime)
 - [Environment variables](#environment-variables)
